@@ -46,9 +46,8 @@ export const getLog = async (req, res, next) => {
 // @access  Private
 export const createLog = async (req, res, next) => {
   try {
-    const { motorcycleId, type, date, mileage, cost } = req.body;
+    const { motorcycleId, serviceType, date, mileage, cost, notes } = req.body;
 
-    // Verify the motorcycle exists AND belongs to this user
     const motorcycle = await Motorcycle.findOne({
       _id: motorcycleId,
       user: req.user._id,
@@ -60,13 +59,13 @@ export const createLog = async (req, res, next) => {
     const log = await MaintenanceLog.create({
       motorcycleId,
       user: req.user._id,
-      type,
+      serviceType,
       date,
       mileage,
       cost,
+      notes,
     });
 
-    // Keep the bike's mileage in sync if this log is more recent
     if (mileage > motorcycle.totalMileage) {
       motorcycle.totalMileage = mileage;
       await motorcycle.save();
@@ -83,12 +82,13 @@ export const createLog = async (req, res, next) => {
 // @access  Private
 export const updateLog = async (req, res, next) => {
   try {
-    const { type, date, mileage, cost } = req.body;
+    const { serviceType, date, mileage, cost, notes } = req.body;
     const updates = {};
-    if (type !== undefined) updates.type = type;
+    if (serviceType !== undefined) updates.serviceType = serviceType;
     if (date !== undefined) updates.date = date;
     if (mileage !== undefined) updates.mileage = mileage;
     if (cost !== undefined) updates.cost = cost;
+    if (notes !== undefined) updates.notes = notes;
 
     const log = await MaintenanceLog.findOneAndUpdate(
       { _id: req.params.id, user: req.user._id },

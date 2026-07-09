@@ -41,13 +41,17 @@ export const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
+    console.log(`[login] Received email: "${email}"`);
+
     if (!email || !password) {
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
-    const user = await User.findOne({ email }).select('+password');
+    const user = await User.findOne({ email: email.toLowerCase().trim() }).select('+password');
+    console.log(`[login] User found in DB: ${user ? user.email : 'NO USER FOUND'}`);
+
     if (!user || !(await user.matchPassword(password))) {
-      // Same message for both cases — don't leak which one failed
+      console.log(`[login] Password match failed for: ${email}`);
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 

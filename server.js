@@ -31,7 +31,11 @@ app.use('/api/logs', maintenanceLogRoutes);
 
 // Health check (useful for Render's health monitoring)
 app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'ok', uptime: process.uptime() });
+  res.status(200).json({
+    status: 'ok',
+    message: 'Server is healthy',
+    uptime: process.uptime(),
+  });
 });
 
 // 404 handler

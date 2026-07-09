@@ -14,11 +14,10 @@ const maintenanceLogSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    type: {
+    serviceType: {
       type: String,
-      required: [true, 'Maintenance type is required'],
+      required: [true, 'Service type is required'],
       trim: true,
-      // e.g. "Oil Change", "Chain Adjustment", "Tire Replacement"
     },
     date: {
       type: Date,
@@ -35,6 +34,11 @@ const maintenanceLogSchema = new mongoose.Schema(
       required: true,
       default: 0,
       min: [0, 'Cost cannot be negative'],
+    },
+    notes: {
+      type: String,
+      default: '',
+      trim: true,
     },
   },
   { timestamps: true }
